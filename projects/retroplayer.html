@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The design and development journey of RetroPlayer, bringing the original iPhone's music experience back to modern iOS.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tirth Kavar">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="RetroPlayer — A little piece of 2007 | Tirth Kavar">
+  <meta property="og:description" content="The design and development journey of RetroPlayer, bringing the original iPhone's music experience back to modern iOS.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@tirthbyte">
+  <meta name="twitter:creator" content="@tirthbyte">
+  <meta name="twitter:title" content="RetroPlayer — A little piece of 2007 | Tirth Kavar">
+  <meta name="twitter:description" content="The design and development journey of RetroPlayer, bringing the original iPhone's music experience back to modern iOS.">
+  <title>RetroPlayer — A little piece of 2007 | Tirth Kavar</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/webp" sizes="168x168" href="../images/retroplayer-icon.webp">
+  <script src="../image-lightbox.js" defer></script>
+</head>
+<body>
+  <header class="project-header">
+    <p class="project-back"><a href="../index.html">← Back to home</a></p>
+    <div class="project-heading">
+      <img src="../images/retroplayer-icon.webp" width="64" height="64" alt="">
+      <div>
+        <h1>RetroPlayer</h1>
+        <p class="tagline">A little piece of 2007.</p>
+      </div>
+    </div>
+    <p class="project-date"><time datetime="2026-12">December 2026</time></p>
+    <p class="project-summary">Bringing the original iPhone's music experience back to modern iOS.</p>
+    <p class="project-jump"><a href="#phase-06">See the finished app ↓</a></p>
+  </header>
+
+  <main>
+    <section class="project-journey" aria-labelledby="journey-heading">
+      <h2 id="journey-heading">the journey</h2>
+      <ol class="timeline" role="list">
+        <!-- Add paragraphs and inline links inside timeline-copy. Use figure and figcaption for screenshots and videos. -->
+        <li class="dated-entry inspiration-phase">
+          <span class="date">Phase 01</span>
+          <div class="timeline-detail">
+            <div class="timeline-copy">
+              <h3>The inspiration</h3>
+              <p>I spend a fair amount of time travelling and wanted a simple, reliable way to listen to my own music offline. I've always admired well-crafted products, and I often revisit Steve Jobs' old keynotes. While watching the original iPhone announcement from 2007, I came across its iPod app.</p>
+              <p>What caught my attention was not just Cover Flow, but the craftsmanship behind making something as ordinary as browsing music feel beautiful. It solved a problem I&nbsp;had, in a way I admired. So I decided to build my own version of it.</p>
+              <figure>
+                <a href="../images/iphone-keynote-2007-full.webp" data-lightbox>
+                  <img src="../images/iphone-keynote-2007.webp" width="560" height="374"
+                       alt="Steve Jobs onstage beside a projection of the original iPhone playing music in its iPod app."
+                       loading="lazy">
+                </a>
+                <figcaption>
+                  The original iPhone keynote, January 2007.
+                  <span class="keynote-credit">
+                    Photo by <a href="https://nobi.com/en/iphone/entry-1242.html">Nobuyuki ‘Nobi’ Hayashi</a>.
+                    <a href="https://www.flickr.com/photos/nobihaya/5151745356/">Original photo</a> under
+                    <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Resized.
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </li>
+        <li class="dated-entry">
+          <span class="date">Phase 02</span>
+          <div class="timeline-detail">
+            <div class="timeline-copy design-thinking-copy">
+              <h3>Design thinking</h3>
+              <p>I wanted to preserve the character of the original iPod interface, particularly its simple navigation, glossy controls and album-focused listening experience. The challenge was adapting these design decisions to modern devices without losing what made the original feel special.</p>
+              <figure class="design-sketch">
+                <a href="../images/retroplayer/design-thinking.webp" data-lightbox aria-label="Open the full-resolution design sketch">
+                  <img src="../images/retroplayer/design-thinking.webp" width="1600" height="1238" loading="lazy"
+                       alt="Hand-drawn iPod wireframes showing playlists, artist browsing, a track list, Now Playing and a landscape cover browser.">
+                </a>
+                <figcaption>Conceptual sketch of the original iPod interface and navigation flow.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </li>
+        <li class="dated-entry">
+          <span class="date">Phase 03</span>
+          <div class="timeline-detail">
+            <div class="timeline-copy">
+              <h3>Building the foundation</h3>
+              <p>I chose Swift and SwiftUI to build RetroPlayer as a native iOS application. Since it was intended to be a personal music player, I wanted everything to work locally, without relying on servers, accounts or an internet connection.</p>
+              <p>The foundation was straightforward: import music from Files, extract its metadata and album artwork, organise the local library, and manage playback.</p>
+              <p>Once these fundamentals were working, I could focus on recreating the original interface and its interactions.</p>
+              <figure class="architecture-sketch">
+                <a href="../images/retroplayer/architecture.svg" data-lightbox>
+                  <img src="../images/retroplayer/architecture.svg" width="640" height="386" loading="lazy"
+                       alt="Music from Files is imported on the device, and AVFoundation reads tags and artwork. The app stores audio and artwork in its media folder and track metadata and file paths in SwiftData. Local audio goes to the playback controller and AVPlayer; library data, artwork and playback state feed the Music Library, Now Playing and Cover Flow screens.">
+                </a>
+                <figcaption>A simplified view of RetroPlayer's application architecture.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </li>
+        <li class="dated-entry">
+          <span class="date">Phase 04</span>
+          <div class="timeline-detail">
+            <div class="timeline-copy">
+              <h3>Problems and solutions</h3>
+              <p>The interface was only one part of the challenge. Making RetroPlayer reliable enough for everyday use meant solving several problems that emerged during development.</p>
+              <ul class="problem-notes" role="list">
+                <li>
+                  <svg class="problem-sketch" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 4q-1 0-1 1v13q0 1 1 1l7-.1q1 0 1-1L13 5q0-1-1-1Z"/>
+                    <path d="m7 16 3 .1M15 7q5 0 5 6m-3-2.5 3 2.5 2-3"/>
+                  </svg>
+                  <div>
+                    <h4>Playback continuity</h4>
+                    <dl>
+                      <dt>Problem</dt>
+                      <dd>Rotating between Now Playing and Cover Flow could interrupt the song or lose its position.</dd>
+                      <dt>Solution</dt>
+                      <dd>A single observable playback controller backed by one AVPlayer instance serves both Now Playing and Cover Flow, while each screen keeps its own flip and album-focus state separate—so rotating keeps the song and timestamp intact.</dd>
+                    </dl>
+                  </div>
+                </li>
+                <li>
+                  <svg class="problem-sketch" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.5 10V7q0-3.5 4.5-3.5T16.5 7v3M6 10l12-.1q1-.1 1 1.2l-.2 7.8q0 1-1.2 1l-11.5.1q-1 0-1-1l-.2-7.7Q5 10 6 10Z"/>
+                    <path d="M12 14v2.3"/>
+                  </svg>
+                  <div>
+                    <h4>Accidental touches</h4>
+                    <dl>
+                      <dt>Problem</dt>
+                      <dd>Accidental screen touches while travelling could interfere with playback.</dd>
+                      <dt>Solution</dt>
+                      <dd>I added Hold Mode to portrait Now Playing: tapping locks and disables hit-testing on the transport, artwork and scrub controls (cancelling any active drag), while unlocking requires holding the button cleanly for 0.8 seconds without sliding off.</dd>
+                    </dl>
+                  </div>
+                </li>
+                <li>
+                  <svg class="problem-sketch" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 6c0-3.5 14-3.7 14-.1S5 9.7 5 6Zm0 0 .1 12c0 3.4 13.9 3.3 13.9-.2L19 6"/>
+                    <path d="M5.2 12c.2 3.3 13.5 3.2 13.7-.1"/>
+                  </svg>
+                  <div>
+                    <h4>Data preservation</h4>
+                    <dl>
+                      <dt>Problem</dt>
+                      <dd>Changes to the data model could make an existing music library unreadable after an update.</dd>
+                      <dt>Solution</dt>
+                      <dd>Versioned SwiftData schemas (V1 through V4) step the store forward through lightweight migration stages, while audio files and artwork remain in managed storage by relative path—preserving tracks, ratings and playlists across updates.</dd>
+                    </dl>
+                  </div>
+                </li>
+                <li>
+                  <svg class="problem-sketch" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l9-.1q1.5 0 1.5 1.4v11q0 1.4-1.5 1.4l-13-.1q-1 0-1-1.4v-4.3m4-11L4 7l4 3m-3-3 7 .1"/>
+                    <path d="m10 12 4.5 2.8-4.5 2.5Z"/>
+                  </svg>
+                  <div>
+                    <h4>Returning to playback</h4>
+                    <dl>
+                      <dt>Problem</dt>
+                      <dd>Unlocking the phone and returning to RetroPlayer could take me away from Now Playing.</dd>
+                      <dt>Solution</dt>
+                      <dd>RetroPlayer persists the queue, track and timestamp snapshot on scene phase changes while keeping the Now Playing presentation state (including Hold Mode) intact across background and foreground transitions, and restores the saved session without auto-playing after relaunch.</dd>
+                    </dl>
+                  </div>
+                </li>
+              </ul>
+              <p>In pre-release verification, the regression suite passed 49 checks (with one opt-in long-form playback test skipped), and physical iPhone 17 checks verified 20 orientation switches, four background-and-foreground cycles, and intact library data across an in-place update.</p>
+            </div>
+          </div>
+        </li>
+        <li class="dated-entry">
+          <span class="date">Phase 05</span>
+          <div class="timeline-detail">
+            <div class="timeline-copy">
+              <h3>From hardware to Liquid Glass</h3>
+              <p>I've always liked the small indicator lights on laptops and older electronics. A tiny light can communicate the state of a device without a single word.</p>
+              <p>While designing RetroPlayer's Home Screen widget, I wanted to bring that idea into software. Taking inspiration from Apple's Podcasts widget, physical status lights and Liquid Glass, I began exploring how these elements could work together.</p>
+              <p>The idea was to communicate playback status through a small illuminated indicator, while keeping the widget simple and functional. I experimented with its shape, size, colour and placement before settling on the design.</p>
+              <figure class="widget-design-board">
+                <a href="../images/retroplayer/widget-design-board.webp" data-lightbox aria-label="Open the full-resolution widget design board">
+                  <img src="../images/retroplayer/widget-design-board.webp" width="656" height="512" loading="lazy"
+                       alt="Annotated design board comparing physical indicator lights, the Podcasts widget and Liquid Glass with a sketch of the RetroPlayer widget.">
+                </a>
+                <figcaption>Exploring the relationship between physical indicator lights and a digital music widget.</figcaption>
+              </figure>
+              <div class="widget-iterations">
+                <figure>
+                  <a href="../images/retroplayer/widget-udi-paused-full.webp" data-lightbox>
+                    <img src="../images/retroplayer/widget-udi-paused.webp" width="576" height="576" loading="lazy"
+                         alt="RetroPlayer paused on Udi Udi by Aneesh &amp; Sarkar, with the indicator unlit.">
+                  </a>
+                  <figcaption>Final Clear widget, paused.</figcaption>
+                </figure>
+                <figure>
+                  <a href="../images/retroplayer/widget-udi-playing-full.webp" data-lightbox>
+                    <img src="../images/retroplayer/widget-udi-playing.webp" width="576" height="576" loading="lazy"
+                         alt="RetroPlayer playing Udi Udi by Aneesh &amp; Sarkar, with the mint indicator illuminated.">
+                  </a>
+                  <figcaption>Final Clear widget, playing.</figcaption>
+                </figure>
+              </div>
+              <p>The final indicator glows mint green during playback and stays unlit when paused. The Home Screen's Clear appearance supplies the Liquid Glass surface.</p>
+            </div>
+          </div>
+        </li>
+        <li class="dated-entry result-phase" id="phase-06">
+          <span class="date">Phase 06</span>
+          <div class="timeline-detail">
+            <div class="timeline-copy">
+              <h3>The result</h3>
+              <p>RetroPlayer is now the music player I use on my own devices. It works offline, plays my personal music collection and brings back an interface that I genuinely enjoy using.</p>
+              <p>What began as a practical problem while travelling became an exploration of software craftsmanship. Building it reminded me how much thought can go into even the smallest details of an everyday product.</p>
+              <p>Not everything needs to become a business or reach thousands of users. Sometimes, building something you genuinely want to use is enough.</p>
+              <div class="result-gallery">
+                <div class="result-portraits">
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3558.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3558-thumb.webp" width="176" height="362" loading="lazy"
+                           alt="Full-resolution screenshot of the Artists screen">
+                    </a>
+                    <figcaption>Artists</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3559.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3559-thumb.webp" width="176" height="361" loading="lazy"
+                           alt="Full-resolution screenshot of the Playlists screen">
+                    </a>
+                    <figcaption>Playlists</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3560.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3560-thumb.webp" width="176" height="362" loading="lazy"
+                           alt="Full-resolution screenshot of the Recently Added playlist">
+                    </a>
+                    <figcaption>Recently Added</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3561.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3561-thumb.webp" width="176" height="361" loading="lazy"
+                           alt="Full-resolution screenshot of the Songs screen">
+                    </a>
+                    <figcaption>Songs</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3562.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3562-thumb.webp" width="176" height="363" loading="lazy"
+                           alt="Full-resolution screenshot of the Videos library">
+                    </a>
+                    <figcaption>Videos</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3563.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3563-thumb.webp" width="176" height="362" loading="lazy"
+                           alt="Full-resolution screenshot of the More screen">
+                    </a>
+                    <figcaption>More</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3564.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3564-thumb.webp" width="176" height="362" loading="lazy"
+                           alt="Full-resolution screenshot of Appearance settings with Dark selected">
+                    </a>
+                    <figcaption>Dark mode</figcaption>
+                  </figure>
+                </div>
+                <div class="result-landscapes">
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3566.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3566-thumb.webp" width="432" height="199" loading="lazy"
+                           alt="Full-resolution screenshot of the landscape video player and its controls">
+                    </a>
+                    <figcaption>Video playback</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="../images/retroplayer/IMG_3567.webp" data-lightbox>
+                      <img src="../images/retroplayer/IMG_3567-thumb.webp" width="432" height="199" loading="lazy"
+                           alt="Full-resolution screenshot of Cover Flow with album covers reflected below">
+                    </a>
+                    <figcaption>Cover Flow</figcaption>
+                  </figure>
+                </div>
+                <figure class="result-motion">
+                  <a href="../images/retroplayer/showcase-motion.webp" data-lightbox
+                     data-lightbox-still="../images/retroplayer/showcase-still-full.webp">
+                    <picture>
+                      <source media="(prefers-reduced-motion: no-preference)" type="image/webp"
+                              srcset="../images/retroplayer/showcase-motion.webp">
+                      <img src="../images/retroplayer/showcase-still.webp" width="512" height="288" loading="lazy"
+                           alt="RetroPlayer's showcase, opening on the landscape Cover Flow screen.">
+                    </picture>
+                  </a>
+                  <figcaption>RetroPlayer in motion.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="project-back project-return"><a href="../index.html">← Back to home</a></p>
+    </section>
+  </main>
+
+  <dialog class="image-lightbox" aria-label="Image preview">
+    <button class="image-lightbox-back" type="button" aria-label="Back to the project page" autofocus>← Back</button>
+  </dialog>
+</body>
+</html>

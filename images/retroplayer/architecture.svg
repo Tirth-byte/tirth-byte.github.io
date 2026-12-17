@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 386" width="640" height="386"
+     role="img" aria-labelledby="title description">
+  <title id="title">RetroPlayer local architecture</title>
+  <desc id="description">Music imported from Files is staged on the device, then AVFoundation reads tags and artwork. Audio and artwork are saved in the app's media folder. SwiftData records track metadata and relative file paths. The playback controller uses AVPlayer for local audio. Library data, artwork and playback state feed the SwiftUI Music Library, Now Playing and Cover Flow screens.</desc>
+
+  <path d="M0 0h640v386H0z" fill="#faf9f6"/>
+
+  <g fill="#fdfcf9" stroke="#484b4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 30q-4 0-4 6l1 52q0 7 6 7l101-1q6 0 6-6l-1-53q0-6-6-6Z"/>
+    <path d="M182 30q-6 0-6 7v52q0 6 6 6l143-1q6 0 6-6l-1-52q0-6-6-6Z"/>
+    <path d="M370 29q-6 1-6 7l1 52q1 6 7 6l232 1q6 0 6-7l1-52q-1-6-7-6Z"/>
+    <path d="M114 133q-6 0-6 6l1 99q0 6 6 6l414-1q6 0 6-6v-98q0-6-7-6Z" fill="#edf4f7"/>
+    <path d="M44 291q-6 0-6 7l1 63q0 7 6 7l215-1q6 0 6-7v-62q-1-7-7-7Z"/>
+    <path d="M354 291q-6 1-6 7l1 63q0 6 6 7l248-1q7-1 7-7l1-62q0-6-7-7Z"/>
+    <path d="m124 165 394-.7m-194 9-1 58" fill="none" stroke="#83969e" stroke-width="1.1"/>
+  </g>
+
+  <g fill="none" stroke="#a4613c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M145 62q12-1 27 0m-7-4 7 4-7 5"/>
+    <path d="M334 62q12 0 26 1m-7-5 7 5-8 4"/>
+    <path d="M486 98q0 18-37 30m6-8-6 8 10 1"/>
+    <path d="M219 246q-9 24-42 40m4-9-4 9 11-1"/>
+    <path d="M426 246q7 21 40 40m-11-1 11 1-4-9"/>
+    <path d="M269 328q30-1 74 1m-8-5 8 5-8 5"/>
+  </g>
+
+  <g fill="#282b2d" text-anchor="middle" font-family="Bradley Hand, Segoe Print, Comic Sans MS, cursive">
+    <g font-size="22">
+      <text x="85" y="58" transform="rotate(-2 85 58)">Files</text>
+      <text x="253" y="58" transform="rotate(1 253 58)">Import music</text>
+      <text x="487" y="58" transform="rotate(-1 487 58)">Read tags &amp; artwork</text>
+      <text x="321" y="156" fill="#315e77">Local storage</text>
+      <text x="216" y="196" transform="rotate(-1 216 196)">App media folder</text>
+      <text x="431" y="196" transform="rotate(1 431 196)">SwiftData</text>
+      <text x="152" y="321" transform="rotate(-1 152 321)">Manage playback</text>
+      <text x="479" y="314" transform="rotate(1 479 314)">SwiftUI interfaces</text>
+    </g>
+    <g fill="#515957" font-size="18">
+      <text x="85" y="80">Music files</text>
+      <text x="253" y="80">Stage local copy</text>
+      <text x="487" y="80">AVFoundation</text>
+      <text x="216" y="221">Audio files + artwork</text>
+      <text x="431" y="221">Track tags + file paths</text>
+      <text x="152" y="348">Controller + AVPlayer</text>
+      <text x="479" y="337">Music library · Now Playing</text>
+      <text x="479" y="355">Cover Flow</text>
+    </g>
+    <g fill="#865134" font-size="17">
+      <text x="146" y="265" transform="rotate(-3 146 265)">local audio</text>
+      <text x="514" y="267" transform="rotate(2 514 267)">library + artwork</text>
+      <text x="305" y="317" transform="rotate(-2 305 317)">state</text>
+    </g>
+  </g>
+</svg>
