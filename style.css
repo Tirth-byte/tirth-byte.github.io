@@ -319,6 +319,10 @@ main section {
   text-wrap: pretty;
 }
 
+.bio-section p + p {
+  margin-top: 10px;
+}
+
 .projects-section .timeline {
   --timeline-logo-size: 56px;
 }
