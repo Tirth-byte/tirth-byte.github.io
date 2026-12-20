@@ -10,4 +10,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://tirth-byte.github.io/sitemap.xml
+Sitemap: https://tirthkavar.is-a.dev/sitemap.xml
